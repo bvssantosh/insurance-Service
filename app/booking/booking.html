@@ -1,0 +1,163 @@
+<div class="container mt-4">
+  <h2 class="mb-4 text-center">Complete Your Booking</h2>
+
+  <form
+    #bookingForm="ngForm"
+    (ngSubmit)="submitBooking(bookingForm)"
+    novalidate
+  >
+    <!-- Plan Details -->
+    <div class="card mb-4">
+      <div class="card-body">
+        <h5 class="card-title">Plan Details</h5>
+        <p><strong>Plan ID:</strong> {{ bookingData.planId }}</p>
+        <p><strong>Plan Name:</strong> {{ bookingData.planName }}</p>
+        <p><strong>Validity:</strong> {{ bookingData.validity }} days</p>
+        <p><strong>Premium Amount:</strong> ₹{{ bookingData.premiumAmt }}</p>
+      </div>
+    </div>
+
+    <!-- Full Name -->
+    <div class="mb-3">
+      <label class="form-label">Full Name</label>
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="bookingData.name"
+        name="name"
+        required
+        #name="ngModel"
+      />
+      <div class="text-danger" *ngIf="name.invalid && name.touched">
+        Full Name is required
+      </div>
+    </div>
+
+    <!-- City -->
+    <div class="mb-3">
+      <label class="form-label">City</label>
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="bookingData.city"
+        name="city"
+        required
+        #city="ngModel"
+      />
+      <div class="text-danger" *ngIf="city.invalid && city.touched">
+        City is required
+      </div>
+    </div>
+
+    <!-- Phone -->
+    <div class="mb-3">
+      <label class="form-label">Phone</label>
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="bookingData.phone"
+        name="phone"
+        required
+        pattern="^[0-9]{10}$"
+        #phone="ngModel"
+      />
+      <div class="text-danger" *ngIf="phone.invalid && phone.touched">
+        Enter a valid 10-digit phone number
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input
+        type="email"
+        class="form-control"
+        [(ngModel)]="bookingData.email"
+        name="email"
+        required
+        #email="ngModel"
+      />
+      <div class="text-danger" *ngIf="email.invalid && email.touched">
+        Enter a valid email address
+      </div>
+    </div>
+
+    <!-- Age (readonly) -->
+    <div class="mb-3">
+      <label class="form-label">Age</label>
+      <input
+        type="number"
+        class="form-control"
+        [(ngModel)]="bookingData.age"
+        name="age"
+        readonly
+      />
+    </div>
+
+    <!-- Payment Mode -->
+    <div class="mb-3">
+      <label class="form-label">Payment Mode</label>
+      <select
+        class="form-select"
+        [(ngModel)]="bookingData.paymentMode"
+        name="paymentMode"
+        required
+        #paymentMode="ngModel"
+      >
+        <option value="">Select</option>
+        <option>Credit Card</option>
+        <option>Debit Card</option>
+        <option>Net Banking</option>
+      </select>
+      <div class="text-danger" *ngIf="paymentMode.invalid && paymentMode.touched">
+        Select payment mode
+      </div>
+    </div>
+
+    <!-- Card Number -->
+    <div class="mb-3">
+      <label class="form-label">Card Number</label>
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="bookingData.cardNumber"
+        name="cardNumber"
+        required
+        pattern="^[0-9]{16}$"
+        #cardNumber="ngModel"
+      />
+      <div class="text-danger" *ngIf="cardNumber.invalid && cardNumber.touched">
+        Enter 16-digit card number
+      </div>
+    </div>
+
+    <!-- Payment Frequency -->
+    <div class="mb-3">
+      <label class="form-label">Payment Frequency</label>
+      <select
+        class="form-select"
+        [(ngModel)]="bookingData.paymentFreq"
+        name="paymentFreq"
+        required
+        #paymentFreq="ngModel"
+      >
+        <option value="">Select</option>
+        <option>Monthly</option>
+        <option>Quarterly</option>
+        <option>Half Yearly</option>
+        <option>Yearly</option>
+      </select>
+      <div class="text-danger" *ngIf="paymentFreq.invalid && paymentFreq.touched">
+        Select payment frequency
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      class="btn btn-primary w-100"
+      [disabled]="bookingForm.invalid"
+    >
+      Submit Booking
+    </button>
+  </form>
+</div>
